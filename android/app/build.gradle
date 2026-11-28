@@ -1,0 +1,33 @@
+apply plugin: 'com.android.application'
+
+android {
+    namespace 'com.ahmad_alzan.safetyexam'
+    compileSdk 35
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    defaultConfig {
+        applicationId 'com.ahmad_alzan.safetyexam'
+        minSdk 21
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+
+        // رابط المنصة الافتراضي على Cloudflare، ويمكن تعديله عبر -PSITE_URL
+        def siteUrl = project.findProperty('SITE_URL') ?: 'https://safety-exam-site.ahmadalzanahmad6.workers.dev/'
+        buildConfigField 'String', 'SITE_URL', '"' + siteUrl + '"'
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
